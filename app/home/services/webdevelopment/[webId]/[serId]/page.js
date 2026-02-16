@@ -1,5 +1,7 @@
 
-
+import Likes from "@/app/components/Likes";
+import Views from "@/app/components/Views";
+import { Suspense } from "react";
 export const revalidate=5;
 export default async function serId({params}) {
     const {webId, serId}=await params
@@ -8,6 +10,17 @@ export default async function serId({params}) {
     return(<>
     <h2> you clicked on  sevice no {serId} inside webdevelopment id {webId}</h2>
     <h2>{date} </h2>
+    <br />
+
+    <Suspense fallback={"Loading the viewsss....."}>
+
+    <Views />
+    </Suspense>
+
+    <Suspense fallback={"Loading the Likes....."}>
+
+    <Likes />
+    </Suspense>
     </>
     )
     
